@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aayush Kumar - Portfolio</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- three.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    
+    <!-- Google Fonts - Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Base styles */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0d1117; /* GitHub dark bg */
+            color: #c9d1d9; /* GitHub dark text */
+            scroll-snap-type: y mandatory;
+        }
+
+        /* 3D Canvas */
+        #bg-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.5;
+        }
+
+        /* Section styles */
+        .section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4rem 2rem;
+            position: relative;
+            z-index: 1;
+            scroll-snap-align: start;
+        }
+
+        /* Glassmorphism card effect */
+        .card {
+            background-color: rgba(23, 29, 41, 0.8); /* Darker, slightly transparent */
+            backdrop-filter: blur(10px) saturate(180%);
+            -webkit-backdrop-filter: blur(10px) saturate(180%);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+        }
+        
+        /* Custom scrollbar (optional but nice) */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0d1117;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #30363d;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #58a6ff;
+        }
+
+        /* Section-specific min-height for content-heavy sections */
+        #skills, #projects, #contact {
+            min-height: auto; /* Allow content to define height */
+            padding-top: 8rem; /* Add padding for nav */
+            padding-bottom: 8rem;
+        }
+        #home {
+            min-height: 100vh;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- 3D Background Canvas -->
+    <canvas id="bg-canvas"></canvas>
+
+    <!-- Header Navigation -->
+    <header class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+        <nav class="max-w-6xl mx-auto px-4 py-4">
+            <div class="flex justify-between items-center card px-6 py-3">
+                <a href="#home" class="text-xl font-bold text-white">Aayush Kumar</a>
+                <div class="hidden md:flex space-x-6">
+                    <a href="#about" class="text-gray-300 hover:text-white transition">About</a>
+                    <a href="#skills" class="text-gray-300 hover:text-white transition">Skills</a>
+                    <a href="#projects" class="text-gray-300 hover:text-white transition">Projects</a>
+                    <a href="#achievements" class="text-gray-300 hover:text-white transition">Achievements</a>
+                    <a href="#contact" class="text-gray-300 hover:text-white transition">Contact</a>
+                </div>
+                <div class="md:hidden">
+                    <!-- Mobile menu button (can be implemented with JS) -->
+                    <button class="text-white focus:outline-none">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                    </button>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Home Section -->
+        <section id="home" class="section flex-col text-center relative">
+            <div class="max-w-3xl">
+                <h1 class="text-5xl md:text-7xl font-bold text-white mb-4">
+                    Aayush Kumar
+                </h1>
+                <p class="text-xl md:text-2xl text-blue-400 font-medium mb-8">
+                    Full-Stack Developer & Competitive Programmer
+                </p>
+                <a href="#projects" class="bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-lg text-lg transition duration-300 shadow-lg hover:shadow-blue-500/50">
+                    View My Work
+                </a>
+            </div>
+            <!-- Scroll Down Arrow -->
+            <div class="absolute bottom-10 animate-bounce">
+                <a href="#about">
+                    <svg class="w-8 h-8 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="max-w-4xl mx-auto card p-8 md:p-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6 text-center">About Me</h2>
+                <p class="text-lg text-gray-300 leading-relaxed text-center">
+                    Hi, I'm Aayush, a passionate <strong class="text-blue-400">Full-Stack Developer</strong> and B.Tech student at MNNIT Allahabad.
+                    I specialize in building secure, scalable, and user-friendly web applications using the MERN stack, Next.js, and modern technologies.
+                </p>
+                <p class="text-lg text-gray-300 leading-relaxed mt-4 text-center">
+                    My strong foundation in data structures, algorithms (sharpened by competitive programming), and machine learning allows me to approach complex problems with an analytical mindset and deliver efficient solutions.
+                </p>
+                <div class="mt-8 flex justify-center space-x-4">
+                    <a href="#contact" class="bg-blue-600 hover:bg-blue-700 text-white font-medium py-2 px-6 rounded-lg transition">Contact Me</a>
+                    <a href="httpsE://placehold.co/100x100" class="bg-gray-700 hover:bg-gray-600 text-white font-medium py-2 px-6 rounded-lg transition">Download CV</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section -->
+        <section id="skills" class="section">
+            <div class="max-w-5xl mx-auto w-full">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-10 text-center">Technical Skills</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Frontend -->
+                    <div class="card p-6">
+                        <h3 class="text-2xl font-semibold text-white mb-4">Frontend</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-pill">React.js</span>
+                            <span class="skill-pill">TailwindCSS</span>
+                            <span class="skill-pill">HTML5</span>
+                            <span class="skill-pill">CSS3</span>
+                            <span class="skill-pill">JavaScript</span>
+                        </div>
+                    </div>
+                    <!-- Backend -->
+                    <div class="card p-6">
+                        <h3 class="text-2xl font-semibold text-white mb-4">Backend</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-pill">Node.js</span>
+                            <span class="skill-pill">Express.js</span>
+                            <span class="skill-pill">Mongoose</span>
+                            <span class="skill-pill">JWT</span>
+                            <span class="skill-pill">REST APIs</span>
+                        </div>
+                    </div>
+                    <!-- Languages & DB -->
+                    <div class="card p-6">
+                        <h3 class="text-2xl font-semibold text-white mb-4">Languages & Databases</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-pill">C++</span>
+                            <span class="skill-pill">JavaScript</span>
+                            <span class="skill-pill">TypeScript</span>
+                            <span class="skill-pill">Python</span>
+                            <span class="skill-pill">MongoDB</span>
+                        </div>
+                    </div>
+                    <!-- Core Concepts -->
+                    <div class="card p-6">
+                        <h3 class="text-2xl font-semibold text-white mb-4">Core Concepts</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-pill">OOPS</span>
+                            <span class="skill-pill">Operating System</span>
+                            <span class="skill-pill">DBMS</span>
+                        </div>
+                    </div>
+                    <!-- Other Tech -->
+                    <div class="card p-6">
+                        <h3 class="text-2xl font-semibold text-white mb-4">Other Technologies</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-pill">Socket.IO</span>
+                            <span class="skill-pill">Shadcn/UI</span>
+                            <span class="skill-pill">Zego-Cloud</span>
+                            <span class="skill-pill">Stripe API</span>
+                        </div>
+                    </div>
+                    <!-- ML & Data Science -->
+                    <div class="card p-6">
+                        <h3 class="text-2xl font-semibold text-white mb-4">ML & Data Science</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-pill">Pandas</span>
+                            <span class="skill-pill">Numpy</span>
+                            <span class="skill-pill">Random Forest</span>
+                            <span class="skill-pill">Decision Tree</span>
+                            <span class="skill-pill">KNN</span>
+                        </div>
+                    </div>
+                    <!-- Tools -->
+                    <div class="card p-6">
+                        <h3 class="text-2xl font-semibold text-white mb-4">Tools & Platforms</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-pill">Git</span>
+                            <span class="skill-pill">GitHub</span>
+                            <span class="skill-pill">VS Code</span>
+                            <span class="skill-pill">LeetCode</span>
+                            <span class="skill-pill">Codeforces</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="section">
+            <div class="max-w-6xl mx-auto w-full">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-10 text-center">My Projects</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    
+                    <!-- Project 1: FOOD FACTORY (Moved) -->
+                    <div class="card flex flex-col justify-between overflow-hidden transition-all duration-300 hover:border-blue-500 hover:shadow-2xl">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-white mb-3">FOOD FACTORY</h3>
+                            <p class="text-gray-300 mb-4 text-sm">A full-stack MERN application for ordering food from college canteens with real-time order tracking.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="project-tag">React.js</span>
+                                <span class="project-tag">Node.js</span>
+                                <span class="project-tag">MongoDB</span>
+                                <span class="project-tag">TailwindCSS</span>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-gray-900/50 border-t border-gray-700 flex justify-between items-center">
+                            <a href="https://food-factory-frontend-6kt6.onrender.com/" target="_blank" class="font-medium text-blue-400 hover:text-blue-300">View Live &rarr;</a>
+                            <a href="https://github.com/Beasteater019/Food-factory" target="_blank" class="font-medium text-gray-400 hover:text-blue-300 text-sm">View Code &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Project 2: Trade Journal -->
+                    <div class="card flex flex-col justify-between overflow-hidden transition-all duration-300 hover:border-blue-500 hover:shadow-2xl">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-white mb-3">Trade Journal</h3>
+                            <p class="text-gray-300 mb-4 text-sm">A full-stack platform for traders to journal, track, and analyze their trades with secure payments via Stripe.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="project-tag">Next.js</span>
+                                <span class="project-tag">React.js</span>
+                                <span class="project-tag">MongoDB</span>
+                                <span class="project-tag">Stripe API</span>
+                                <span class="project-tag">TailwindCSS</span>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-gray-900/50 border-t border-gray-700 flex justify-between items-center">
+                            <a href="https://dev-trader-journal.vercel.app" target="_blank" class="font-medium text-blue-400 hover:text-blue-300">View Live &rarr;</a>
+                            <a href="https://github.com/Beasteater019" target="_blank" class="font-medium text-gray-400 hover:text-blue-300 text-sm">View Code &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Project 3: PSYCHOCORP -->
+                    <div class="card flex flex-col justify-between overflow-hidden transition-all duration-300 hover:border-blue-500 hover:shadow-2xl">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-white mb-3">PSYCHOCORP</h3>
+                            <p class="text-gray-300 mb-4 text-sm">A platform connecting individuals with world-class doctors, therapists, and peers for mental wellness.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="project-tag">React.js</span>
+                                <span class="project-tag">Node.js</span>
+                                <span class="project-tag">MongoDB</span>
+                                <span class="project-tag">Stripe</span>
+                                <span class="project-tag">Zego-Cloud</span>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-gray-900/50 border-t border-gray-700">
+                            <a href="https://github.com/Beasteater019/PSYCHO-CORP" target="_blank" class="font-medium text-blue-400 hover:text-blue-300">View Source Code &rarr;</a>
+                        </div>
+                    </div>
+
+                    <!-- Project 4: OBESITY PREDICTOR -->
+                    <div class="card flex flex-col justify-between overflow-hidden transition-all duration-300 hover:border-blue-500 hover:shadow-2xl">
+                        <div class="p-6">
+                            <h3 class="text-2xl font-bold text-white mb-3">OBESITY PREDICTOR</h3>
+                            <p class="text-gray-300 mb-4 text-sm">A Machine Learning project using Linear Regression to predict obesity rates based on health factors.</p>
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="project-tag">Python</span>
+                                <span class="project-tag">Pandas</span>
+                                <span class="project-tag">Numpy</span>
+                                <span class="project-tag">Random Forest</span>
+                                <span class="project-tag">Kaggle</span>
+                            </div>
+                        </div>
+                        <div class="p-6 bg-gray-900/50 border-t border-gray-700">
+                            <a href="https://github.com/Beasteater019/Obesity_predictor" target="_blank" class="font-medium text-blue-400 hover:text-blue-300">View Source Code &rarr;</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills Section (MOVED) -->
+        <section id="skills" class="section">
+            <div class="max-w-5xl mx-auto w-full">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-10 text-center">Technical Skills</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Frontend -->
+                    <div class="card p-6">
+                        <h3 class="text-2xl font-semibold text-white mb-4">Frontend</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-pill">React.js</span>
+                            <span class="skill-pill">TailwindCSS</span>
+                            <span class="skill-pill">HTML5</span>
+                            <span class="skill-pill">CSS3</span>
+                            <span class="skill-pill">JavaScript</span>
+                        </div>
+                    </div>
+                    <!-- Backend -->
+                    <div class="card p-6">
+                        <h3 class="text-2xl font-semibold text-white mb-4">Backend</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-pill">Node.js</span>
+                            <span class="skill-pill">Express.js</span>
+                            <span class="skill-pill">Mongoose</span>
+                            <span class="skill-pill">JWT</span>
+                            <span class="skill-pill">REST APIs</span>
+                        </div>
+                    </div>
+                    <!-- Languages & DB -->
+                    <div class="card p-6">
+                        <h3 class="text-2xl font-semibold text-white mb-4">Languages & Databases</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-pill">C++</span>
+                            <span class="skill-pill">JavaScript</span>
+                            <span class="skill-pill">TypeScript</span>
+                            <span class="skill-pill">Python</span>
+                            <span class="skill-pill">MongoDB</span>
+                        </div>
+                    </div>
+                    <!-- Core Concepts -->
+                    <div class="card p-6">
+                        <h3 class="text-2xl font-semibold text-white mb-4">Core Concepts</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-pill">OOPS</span>
+                            <span class="skill-pill">Operating System</span>
+                            <span class="skill-pill">DBMS</span>
+                        </div>
+                    </div>
+                    <!-- Other Tech -->
+                    <div class="card p-6">
+                        <h3 class="text-2xl font-semibold text-white mb-4">Other Technologies</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-pill">Socket.IO</span>
+                            <span class="skill-pill">Shadcn/UI</span>
+                            <span class="skill-pill">Zego-Cloud</span>
+                            <span class="skill-pill">Stripe API</span>
+                        </div>
+                    </div>
+                    <!-- ML & Data Science -->
+                    <div class="card p-6">
+                        <h3 class="text-2xl font-semibold text-white mb-4">ML & Data Science</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-pill">Pandas</span>
+                            <span class="skill-pill">Numpy</span>
+                            <span class="skill-pill">Random Forest</span>
+                            <span class="skill-pill">Decision Tree</span>
+                            <span class="skill-pill">KNN</span>
+                        </div>
+                    </div>
+                    <!-- Tools -->
+                    <div class="card p-6">
+                        <h3 class="text-2xl font-semibold text-white mb-4">Tools & Platforms</h3>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="skill-pill">Git</span>
+                            <span class="skill-pill">GitHub</span>
+                            <span class="skill-pill">VS Code</span>
+                            <span class="skill-pill">LeetCode</span>
+                            <span class="skill-pill">Codeforces</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Achievements Section -->
+        <section id="achievements" class="section">
+            <div class="max-w-5xl mx-auto w-full">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-10 text-center">Achievements</h2>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Achievement 1: LeetCode -->
+                    <div class="card p-6 text-center">
+                        <h3 class="text-2xl font-semibold text-blue-400 mb-2">LeetCode</h3>
+                        <p class="text-4xl font-bold text-white mb-2">1784</p>
+                        <p class="text-gray-300">Peak Rating</p>
+                    </div>
+                    <!-- Achievement 2: Codeforces -->
+                    <div class="card p-6 text-center">
+                        <h3 class="text-2xl font-semibold text-blue-400 mb-2">Codeforces</h3>
+                        <p class="text-4xl font-bold text-white mb-2">1309</p>
+                        <p class="text-gray-300">Peak Rating</p>
+                    </div>
+                    <!-- Achievement 3: CodeChef -->
+                    <div class="card p-6 text-center">
+                        <h3 class="text-2xl font-semibold text-blue-400 mb-2">CodeChef Starters 184</h3>
+                        <p class="text-4xl font-bold text-white mb-2">37</p>
+                        <p class="text-gray-300">Global Rank</p>
+                    </div>
+                    <!-- Achievement 4: Inno-Dev -->
+                    <div class="card p-6 text-center md:col-span-1 lg:col-span-3">
+                        <h3 class="text-2xl font-semibold text-blue-400 mb-2">Inno-Dev, Avishkar 2024</h3>
+                        <p class="text-4xl font-bold text-white mb-2">4th Place</p>
+                        <p class="text-gray-300">Secured 4th position among 40+ teams</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="max-w-3xl mx-auto text-center">
+                <h2 class="text-3xl md:text-4xl font-bold text-white mb-6">Get In Touch</h2>
+                <p class="text-lg text-gray-300 mb-8">
+                    I'm currently open to new opportunities and collaborations.
+                    Feel free to reach out!
+                </p>
+                <div class="flex flex-col md:flex-row justify-center items-center gap-6">
+                    <!-- Email -->
+                    <a href="mailto:aayushkumar0195171@gmail.com" class="card p-6 w-full md:w-auto flex items-center gap-4 transition-all duration-300 hover:border-blue-500 hover:shadow-xl">
+                        <svg class="w-8 h-8 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        <span class="text-lg text-white">aayushkumar0195171@gmail.com</span>
+                    </a>
+                    
+                    <!-- LinkedIn -->
+                    <a href="https://linkedin.com" target="_blank" class="card p-6 w-full md:w-auto flex items-center gap-4 transition-all duration-300 hover:border-blue-500 hover:shadow-xl">
+                         <svg class="w-8 h-8 text-blue-400" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+                        <span class="text-lg text-white">LinkedIn</span>
+                    </a>
+
+                    <!-- GitHub -->
+                    <a href="https://github.com/Beasteater019" target="_blank" class="card p-6 w-full md:w-auto flex items-center gap-4 transition-all duration-300 hover:border-blue-500 hover:shadow-xl">
+                        <svg class="w-8 h-8 text-blue-400" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.108-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.085 8.199-11.386 0-6.627-5.373-12-12-12z"></Vsvg>
+                        <span class="text-lg text-white">GitHub</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <!-- Footer -->
+    <footer class="py-8 text-center text-gray-500 z-10 relative">
+        <p>&copy; 2025 Aayush Kumar. All rights reserved.</p>
+        <p class="text-sm mt-1">Designed by Gemini | <a href="mailto:aayushkumar0195171@gmail.com" class="text-blue-400 hover:text-blue-300">aayushkumar0195171@gmail.com</a></p>
+    </footer>
+
+    <!-- Custom CSS for skill/project pills -->
+    <style>
+        .skill-pill {
+            display: inline-block;
+            background-color: rgba(56, 139, 253, 0.15); /* Faint blue */
+            color: #58a6ff; /* Bright blue text */
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            border: 1px solid #30363d;
+        }
+        .project-tag {
+            display: inline-block;
+            background-color: #30363d; /* Darker gray */
+            color: #c9d1d9; /* Light text */
+            padding: 0.25rem 0.5rem;
+            border-radius: 6px;
+            font-size: 0.75rem; /* Even smaller */
+            font-weight: 500;
+        }
+    </style>
+
+    <!-- Three.js Animation Script -->
+    <script>
+        let scene, camera, renderer, icosahedron, particles;
+        let mouseX = 0, mouseY = 0;
+        let windowHalfX = window.innerWidth / 2;
+        let windowHalfY = window.innerHeight / 2;
+
+        init();
+        animate();
+
+        function init() {
+            // Scene
+            scene = new THREE.Scene();
+
+            // Camera
+            camera = new THREE.PerspectiveCamera(75, window.innerWidth / window.innerHeight, 0.1, 1000);
+            camera.position.z = 5;
+
+            // Renderer
+            const canvas = document.getElementById('bg-canvas');
+            renderer = new THREE.WebGLRenderer({
+                canvas: canvas,
+                alpha: true // Transparent background
+            });
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+            // Central Object (Icosahedron)
+            const icosahedronGeometry = new THREE.IcosahedronGeometry(1.2, 1);
+            const icosahedronMaterial = new THREE.MeshBasicMaterial({
+                color: 0x58a6ff, // Blue accent
+                wireframe: true
+            });
+            icosahedron = new THREE.Mesh(icosahedronGeometry, icosahedronMaterial);
+            scene.add(icosahedron);
+
+            // Particle System
+            const particlesGeometry = new THREE.BufferGeometry();
+            const particleCount = 5000;
+            const posArray = new Float32Array(particleCount * 3);
+
+            for (let i = 0; i < particleCount * 3; i++) {
+                posArray[i] = (Math.random() - 0.5) * 20; // Spread particles
+            }
+
+            particlesGeometry.setAttribute('position', new THREE.BufferAttribute(posArray, 3));
+            const particlesMaterial = new THREE.PointsMaterial({
+                size: 0.005,
+                color: 0x888888, // Gray particles
+                transparent: true,
+                opacity: 0.8
+            });
+            particles = new THREE.Points(particlesGeometry, particlesMaterial);
+            scene.add(particles);
+
+            // Event Listeners
+            document.addEventListener('mousemove', onDocumentMouseMove);
+            window.addEventListener('resize', onWindowResize);
+        }
+
+        function onWindowResize() {
+            windowHalfX = window.innerWidth / 2;
+            windowHalfY = window.innerHeight / 2;
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        }
+
+        function onDocumentMouseMove(event) {
+            mouseX = (event.clientX - windowHalfX) / 100;
+            mouseY = (event.clientY - windowHalfY) / 100;
+        }
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            // Animate objects
+            icosahedron.rotation.x += 0.001;
+            icosahedron.rotation.y += 0.001;
+            particles.rotation.y += 0.0002;
+
+            // Animate camera to follow mouse
+            camera.position.x += (mouseX - camera.position.x) * .05;
+            camera.position.y += (-mouseY - camera.position.y) * .05;
+            camera.lookAt(scene.position);
+
+            renderer.render(scene, camera);
+        }
+    </script>
+
+</body>
+</html>
